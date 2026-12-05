@@ -23,7 +23,7 @@ const dailyOpts = '<option value="0">Not required</option>' + (dc.kind === 'fixe
 document.getElementById('app').innerHTML = `<div class="wrap">
 <a class="back" href="index.html">← All products</a>
 <header class="top"><span class="badge">${C.short}</span><h1>${C.name}</h1><p>${C.tagline}</p>
-<div class="chips"><span class="chip">UIN ${C.uin}</span>${C.caps.map(c => `<span class="chip">${c}</span>`).join('')}</div></header>
+<div class="chips">${C.caps.map(c => `<span class="chip">${c}</span>`).join('')}</div></header>
 <section class="card"><h2><i>1</i>Policy options</h2>
 <div class="grid">
 <label>Zone<select id="zone"><option value="A">Zone A</option><option value="B">Zone B</option><option value="C">Zone C</option></select></label>
@@ -177,11 +177,11 @@ function calc() {
 
 function render(r) {
   $('#out').innerHTML = `<section class="card quote"><div class="qhead"><div><small>Premium quote · ${r.date}</small><h2>${C.name}</h2><p>Zone ${r.zone} · ${r.typeLabel} · ${r.mem.length} member${r.mem.length > 1 ? 's' : ''}</p></div>
-<div class="total"><small>Final premium (excl. GST)</small><b>${inr(r.final)}</b></div></div><div class="qbody">
+<div class="total"><small>Final premium</small><b>${inr(r.final)}</b></div></div><div class="qbody">
 ${r.warns.map(w => `<div class="warn">⚠ ${w}</div>`).join('')}
 <div class="tbl"><table><tr><th>Member</th><th>Age</th><th class="r">Sum insured</th>${C.plan ? '<th>Plan</th>' : ''}<th class="r">Basic</th><th class="r">Loading</th><th class="r">Discount</th><th class="r">Net</th></tr>
 ${r.mem.map(x => `<tr><td><b>${x.name}</b>${C.relation && type === 'floater' ? ` <small>${x.rel}</small>` : ''}</td><td>${x.age}</td><td class="r">${inr(x.si)}</td>${C.plan ? `<td>${x.plan}</td>` : ''}<td class="r">${inr(x.base)}</td><td class="r">${x.la ? '+' + inr(x.la) : '–'}</td><td class="r">${x.da ? '−' + inr(x.da) : '–'}</td><td class="r"><b>${inr(x.net)}</b></td></tr>`).join('')}</table></div>
-<div class="sum">${r.sumRows.map(s => `<div class="${s.v < 0 ? 'neg' : ''}"><span>${s.l}</span><b>${s.v < 0 ? '−' : ''}${inr(Math.abs(s.v))}</b></div>`).join('')}<div class="fin"><span>Final premium (excl. GST)</span><span>${inr(r.final)}</span></div></div>
+<div class="sum">${r.sumRows.map(s => `<div class="${s.v < 0 ? 'neg' : ''}"><span>${s.l}</span><b>${s.v < 0 ? '−' : ''}${inr(Math.abs(s.v))}</b></div>`).join('')}<div class="fin"><span>Final premium</span><span>${inr(r.final)}</span></div></div>
 <div class="qa"><button class="btn wa" id="wa" type="button">💬 Share on WhatsApp</button><button class="btn pdf" id="pdf" type="button">⬇ Download PDF</button></div>
 <p class="fine">Rates as per ${C.name} premium chart (UIN ${C.uin}), annual premium for standard healthy lives. Final premium shown is exclusive of GST/cess and subject to underwriting. Loading is applied on basic premium; discounts are applied after loading.</p></div></section>`;
   $('#out .quote').scrollIntoView({ behavior: 'smooth' });
